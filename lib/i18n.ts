@@ -56,6 +56,9 @@ export const translations = {
     research: {
       title: "研究業績",
       sub: "材料物性×機械学習による第一原理計算研究。能動学習を用いたひずみ設計の開拓に取り組んでいます。",
+      publications: "論文・出版物",
+      awards: "受賞・採択",
+      conferences: "学会発表",
     },
     projects: {
       title: "Featured Projects",
@@ -140,6 +143,9 @@ export const translations = {
     research: {
       title: "Research",
       sub: "First-principles × machine learning research on materials properties. Pioneering active-learning-based strain engineering.",
+      publications: "Publications",
+      awards: "Awards & Program Selection",
+      conferences: "Conference Presentations",
     },
     projects: {
       title: "Featured Projects",
@@ -193,17 +199,31 @@ export const researchData = {
   ],
   papers: [
     {
+      title: "Active learning-enabled first principles mapping of full-strain electromechanical responses in PbTiO₃",
+      authors: "<b>Yasuaki Maruyama</b>, Tao Xu, Susumu Minami, Takahiro Shimada",
+      journal: "Modelling and Simulation in Materials Science and Engineering 34(6), 065012",
+      year: "2026",
+      doi: "10.1088/1361-651X/ae9567",
+      firstAuthor: true,
+    },
+    {
       title: "Engineering cleavage fracture of silicon via excess charge doping",
       authors: "Tao Xu, Shodai Nakai, <b>Yasuaki Maruyama</b>, Hiroki Noda, Susumu Minami, Hiroyuki Hirakata, Takahiro Shimada",
       journal: "Engineering Fracture Mechanics 331, 111721",
       year: "2026",
+      doi: "10.1016/j.engfracmech.2025.111721",
+      firstAuthor: false,
     },
     {
       titleJa: "能動的機械学習とハイスループット第一原理計算によるデータ駆動型非線形強誘電物性のひずみ最適化",
-      titleEn: "Data-driven strain optimization of nonlinear ferroelectric properties via active ML and high-throughput DFT",
+      titleEn: "First-principles based data-driven strain engineering for ferroelectrics via active machine learning: A nonlinear piezoelectric constitutive equation",
       authors: "見波将, <b>丸山泰明</b>, 阿部能将, 仲山智裕, 嶋田隆広",
+      authorsEn: "Susumu Minami, <b>Yasuaki Maruyama</b>, Yoshimasa Abe, Tomohiro Nakayama, Takahiro Shimada",
       journal: "日本機械学会論文集 91巻 941号 24-00184",
+      journalEn: "Transactions of the JSME (in Japanese) 91(941), 24-00184",
       year: "2025",
+      doi: "10.1299/transjsme.24-00184",
+      firstAuthor: false,
     },
   ],
   conferences: [
