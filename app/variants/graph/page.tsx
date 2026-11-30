@@ -14,7 +14,7 @@ const nodes: GraphNode[] = [
   { id: "kyoto", label: "Kyoto University · D1", group: "research", description: "Graduate School of Engineering" },
 
   // ml
-  { id: "athena", label: "Athena Technologies", group: "ml", description: "ML Engineer (2024-11–)", size: 18 },
+  { id: "athena", label: "Athena Technologies", group: "ml", description: "ML Engineer (2024-10–)", size: 18 },
   { id: "secure-llm", label: "Secure Local LLM", group: "ml", description: "FinTech, air-gapped deployment" },
   { id: "manuf", label: "Manufacturing AI", group: "ml", description: "Anomaly detection / process optimization" },
   { id: "med-rag", label: "Medical RAG", group: "ml", description: "HealthTech knowledge retrieval" },

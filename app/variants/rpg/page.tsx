@@ -18,8 +18,8 @@ const stats = [
 
 const achievements = [
   { icon: "🏆", title: "Best Presentation Award", desc: "KU Joint-Symposium 2025 で受賞", rarity: "legendary" as const, ts: "2025-11" },
-  { icon: "📜", title: "BOOST 次世代 AI 奨学金", desc: "Kyoto University BOOST scholarship", rarity: "epic" as const, ts: "2024" },
-  { icon: "🎓", title: "京都大学修士課程修了", desc: "工学研究科 機械理工学", rarity: "rare" as const, ts: "2024" },
+  { icon: "📜", title: "JST BOOST 次世代AIプログラム", desc: "2026年4月より採択", rarity: "epic" as const, ts: "2026-04" },
+  { icon: "🎓", title: "京都大学修士課程修了", desc: "工学研究科 機械理工学", rarity: "rare" as const, ts: "2026" },
   { icon: "📰", title: "Engineering Fracture Mechanics Paper", desc: "vol.331 に共著論文掲載", rarity: "epic" as const, ts: "2026" },
   { icon: "🏃", title: "下関海響マラソン 完走", desc: "42.195 km · sub-5h", rarity: "rare" as const, ts: "2025" },
   { icon: "💼", title: "Industrial AI 産業デプロイ", desc: "FinTech / Manufacturing / HealthTech 横断", rarity: "epic" as const, ts: "2024-25" },

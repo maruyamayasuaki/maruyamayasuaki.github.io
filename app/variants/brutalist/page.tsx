@@ -28,7 +28,7 @@ export default function BrutalistVariant() {
             京都大学大学院工学研究科 博士課程 1 年。能動学習と第一原理計算を用いた
             ひずみ設計を研究。<br />
             <a href="https://www.athenatech.io/" target="_blank" rel="noreferrer">Athena Technologies</a>{" "}
-            にて ML エンジニア (2024-11–) として、銀行・製造・医療向け AI を構築。
+            にて ML エンジニア (2024-10–) として、銀行・製造・医療向け AI を構築。
           </p>
           <p className="brutal-meta">
             {links.map((l, i) => (
@@ -76,7 +76,7 @@ export default function BrutalistVariant() {
             </section>
 
             <section id="experience">
-              <h2>{"// Experience @ Athena Technologies (2024-11–)"}</h2>
+              <h2>{"// Experience @ Athena Technologies (2024-10–)"}</h2>
               {t.exp.items.map((item, i) => (
                 <div key={item.title}>
                   <h3>

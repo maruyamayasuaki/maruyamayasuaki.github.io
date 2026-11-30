@@ -21,7 +21,7 @@ ${t.hero.lead}
 
 ## Currently
 - 京都大学大学院工学研究科 博士課程 1 年
-- ML Engineer @ Athena Technologies (2024-11–)
+- ML Engineer @ Athena Technologies (2024-10–)
 - Bayesian active learning × first-principles DFT
 
 ## Reach me
@@ -33,7 +33,7 @@ ${t.hero.lead}
 const experienceTsx = `import type { Project } from "./types";
 
 /**
- * Industrial AI delivered at Athena Technologies (2024-11–).
+ * Industrial AI delivered at Athena Technologies (2024-10–).
  * Each entry is one revenue-bearing engagement.
  */
 export const experience: Project[] = [

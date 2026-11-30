@@ -4,9 +4,9 @@ export const translations = {
   ja: {
     nav: { about: "About", exp: "Experience", research: "研究業績", projects: "Projects", beyond: "Beyond", contact: "Contact" },
     hero: {
-      kicker: "Material Informatics × ML Engineer",
+      kicker: "Materials Informatics × Generative AI Engineer",
       name: "丸山 泰明",
-      lead: "材料科学と AI を橋渡しし、研究・産業 AI・プロダクト開発を横断するエンジニアリングを実践しています。",
+      lead: "京都大学大学院工学研究科 博士後期課程1年。材料科学と AI を橋渡しし、研究・産業 AI・プロダクト開発に取り組んでいます。",
       cta: "研究業績を見る",
     },
     about: {
@@ -14,13 +14,21 @@ export const translations = {
       sub: "研究と開発の両輪で価値を社会実装する。",
       cards: [
         { title: "Research", body: "京都大学大学院工学研究科にて Material Informatics を研究。能動的機械学習を活用した新材料の設計と物性解明に取り組んでいます。" },
-        { title: "ML Engineer @ Athena Technologies", body: "2024年11月より参画。金融・製造・医療業界向けに産業 AI ソリューションを開発しています。" },
-        { title: "Education", body: "京都大学大学院工学研究科 博士課程 1年 / 修士課程 修了 / 京都大学工学部 卒業" },
+        { title: "Generative AI Engineer @ Athena Technologies", body: "2024年10月より参画。金融・製造・医療業界向けに産業 AI ソリューションを開発しています。" },
+        { title: "JST BOOST 次世代AIプログラム", body: "2026年4月より採択。国家戦略分野の若手研究者及び博士後期課程学生の次世代AI人材育成プログラム。" },
+      ],
+    },
+    education: {
+      title: "学歴",
+      items: [
+        { period: "2026–2029（修了予定）", title: "京都大学大学院 工学研究科", detail: "機械理工学専攻 博士後期課程（D1）" },
+        { period: "2024–2026", title: "京都大学大学院 工学研究科", detail: "機械理工学専攻 修士課程 修了" },
+        { period: "2020–2024", title: "京都大学 工学部", detail: "卒業（学士・工学 / Engineering Science）" },
       ],
     },
     exp: {
       title: "Experience",
-      sub: "Athena Technologies にて機械学習エンジニアとして産業 AI 開発に携わっています（2024年11月〜）。",
+      sub: "Athena Technologies にて Generative AI Engineer として産業 AI 開発に携わっています（2024年10月〜）。",
       items: [
         {
           title: "銀行向けセキュアローカル LLM",
@@ -80,23 +88,31 @@ export const translations = {
   en: {
     nav: { about: "About", exp: "Experience", research: "Research", projects: "Projects", beyond: "Beyond", contact: "Contact" },
     hero: {
-      kicker: "Material Informatics × ML Engineer",
+      kicker: "Materials Informatics × Generative AI Engineer",
       name: "Yasuaki Maruyama",
-      lead: "Bridging materials science and AI — spanning research, industrial AI, and product engineering.",
+      lead: "First-year doctoral student at Kyoto University's Graduate School of Engineering, bridging materials science and AI through research, industrial AI, and product engineering.",
       cta: "View Research",
     },
     about: {
       title: "About",
       sub: "Driving value from both research and engineering.",
       cards: [
-        { title: "Research", body: "Ph.D. candidate at Kyoto University Graduate School of Engineering, specializing in Material Informatics and active ML-based materials design." },
-        { title: "ML Engineer @ Athena Technologies", body: "Joined November 2024. Building industrial AI solutions for finance, manufacturing, and healthcare." },
-        { title: "Education", body: "Kyoto University — Ph.D. (Eng.) D1 / M.Eng. (completed) / B.Eng." },
+        { title: "Research", body: "Doctoral student at Kyoto University Graduate School of Engineering, specializing in Materials Informatics and active ML-based materials design." },
+        { title: "Generative AI Engineer @ Athena Technologies", body: "Joined October 2024. Building industrial AI solutions for finance, manufacturing, and healthcare." },
+        { title: "JST BOOST Next-Generation AI Program", body: "Selected in April 2026 for JST's next-generation AI human resource development program for young researchers and doctoral students in national strategic fields." },
+      ],
+    },
+    education: {
+      title: "Education",
+      items: [
+        { period: "2026–2029 (expected)", title: "Kyoto University · Graduate School of Engineering", detail: "Doctoral program in Mechanical Engineering and Science · First year" },
+        { period: "2024–2026", title: "Kyoto University · Graduate School of Engineering", detail: "M.Eng. in Mechanical Engineering and Science · Completed" },
+        { period: "2020–2024", title: "Kyoto University · Faculty of Engineering", detail: "B.Eng. in Engineering Science · Completed" },
       ],
     },
     exp: {
       title: "Experience",
-      sub: "ML Engineer at Athena Technologies since November 2024, building industrial AI across diverse sectors.",
+      sub: "Generative AI Engineer at Athena Technologies since October 2024, building industrial AI across diverse sectors.",
       items: [
         {
           title: "Secure Local LLM for Banking",
@@ -159,14 +175,20 @@ export const researchData = {
   awards: [
     {
       type: "Award",
+      titleJa: "第11回マルチスケール材料力学シンポジウム 優秀学生講演賞",
+      titleEn: "Excellent Student Presentation Award · 11th Symposium for Multiscale Materials Mechanics",
+      meta: "日本材料学会 / The Society of Materials Science, Japan · May 2026",
+    },
+    {
+      type: "Award",
       title: "Best Presentation Award",
       meta: "Kyoto University Joint-Symposium on Mechanics of Advanced Materials & Structures 2025 · Nov 2025",
     },
     {
       type: "Scholarship",
-      titleJa: "京都大学 BOOST 次世代 AI 奨学金",
-      titleEn: "Kyoto University BOOST Next-Generation AI Scholarship",
-      meta: "Kyoto University BOOST — Next Generation AI Scholarship",
+      titleJa: "JST BOOST 次世代AI人材育成プログラム 採択",
+      titleEn: "Selected for JST BOOST Next-Generation AI Human Resource Development Program",
+      meta: "科学技術振興機構 / Japan Science and Technology Agency (JST) · Apr 2026–present",
     },
   ],
   papers: [

@@ -66,7 +66,7 @@ const incidents = [
     body: "marathon.runtime sustained 42.195 km @ 60% peak HR. No crash, no rollback.",
   },
   {
-    date: "2024-11",
+    date: "2024-10",
     title: "ML Engineer @ Athena Technologies — onboarding complete",
     severity: "info" as const,
     body: "New deployment region opened (FinTech / Manufacturing / HealthTech).",

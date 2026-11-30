@@ -39,7 +39,7 @@ KU Joint-Symposium 2025 で **Best Presentation Award** を受賞しました。
   }
 
   if (/athena|職務|仕事|work|job|llm|rag|fintech|金融|医療|製造/.test(q + lc)) {
-    return `**Athena Technologies** で ML エンジニアとして 2024 年 11 月から働いています。3 つの主要案件:
+    return `**Athena Technologies** で ML エンジニアとして 2024 年 10 月から働いています。3 つの主要案件:
 
 ${t.exp.items
   .map(

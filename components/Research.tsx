@@ -36,25 +36,17 @@ export default function Research({ lang }: { lang: Lang }) {
 
         <div className="flex flex-col gap-4">
           {/* Awards */}
-          <ResearchCard delay={0.05}>
-            <div className="flex items-center gap-2 mb-2">
-              <Tag label={isEn ? "Award" : "受賞"} />
-            </div>
-            <p className="font-semibold text-white">
-              Best Presentation Award <span className="award-badge">Award</span>
-            </p>
-            <p className="text-sm text-slate-400 mt-1">Kyoto University Joint-Symposium on Mechanics of Advanced Materials &amp; Structures 2025 · Nov 2025</p>
-          </ResearchCard>
-
-          <ResearchCard delay={0.1}>
-            <div className="flex items-center gap-2 mb-2">
-              <Tag label={isEn ? "Scholarship" : "奨学金"} />
-            </div>
-            <p className="font-semibold text-white">
-              <span className="scholarship-badge">{isEn ? "Adopted" : "採択"}</span>{" "}
-              {isEn ? "Kyoto University BOOST Next-Generation AI Scholarship" : "京都大学 BOOST 次世代 AI 奨学金"}
-            </p>
-          </ResearchCard>
+          {researchData.awards.map((award, i) => (
+            <ResearchCard key={award.meta} delay={0.05 + i * 0.05}>
+              <div className="flex items-center gap-2 mb-2">
+                <Tag label={award.type === "Scholarship" ? (isEn ? "Program Selection" : "プログラム採択") : (isEn ? "Award" : "受賞")} />
+              </div>
+              <p className="font-semibold text-white">
+                {isEn ? (award.titleEn ?? award.title) : (award.titleJa ?? award.title)}
+              </p>
+              <p className="text-sm text-slate-400 mt-1">{award.meta}</p>
+            </ResearchCard>
+          ))}
 
           {/* Papers */}
           {researchData.papers.map((p, i) => (

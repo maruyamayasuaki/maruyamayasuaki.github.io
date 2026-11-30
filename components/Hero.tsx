@@ -5,7 +5,7 @@ import { type Lang, translations } from "@/lib/i18n";
 
 const roles = [
   "Material Informatics Researcher",
-  "ML Engineer",
+  "Generative AI Engineer",
   "First-Principles Calculator",
   "Active Learning Practitioner",
   "Full-Stack Builder",
@@ -45,7 +45,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-xs tracking-[0.2em] uppercase text-cyan-400 mb-4"
+          className="text-sm tracking-[0.2em] uppercase text-cyan-400 mb-4"
         >
           {t.kicker}
         </motion.p>

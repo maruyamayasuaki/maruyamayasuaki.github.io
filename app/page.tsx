@@ -48,6 +48,22 @@ export default function Home() {
               </AnimatedSection>
             ))}
           </div>
+          <AnimatedSection>
+            <div className="mt-10 glass rounded-xl p-6">
+              <h3 className="font-semibold text-white mb-6">{t.education.title}</h3>
+              <ol className="space-y-6">
+                {t.education.items.map((item) => (
+                  <li key={item.period} className="grid gap-2 sm:grid-cols-[12rem_1fr]">
+                    <p className="text-sm text-cyan-400">{item.period}</p>
+                    <div>
+                      <p className="font-medium text-white">{item.title}</p>
+                      <p className="text-slate-400 mt-1">{item.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </AnimatedSection>
         </div>
       </section>
 
@@ -140,6 +156,8 @@ export default function Home() {
             <div className="flex gap-4 justify-center flex-wrap">
               {[
                 { label: "GitHub", url: "https://github.com/maruyamayasuaki" },
+                { label: "LinkedIn", url: "https://www.linkedin.com/in/yasuaki-maruyama-b0659235b/" },
+                { label: "Wantedly", url: "https://www.wantedly.com/id/yasuaki_maruyama_d" },
                 { label: "Qiita", url: "https://qiita.com/yasu_qita" },
                 { label: "Email", url: "mailto:yasuuuuu0898@gmail.com" },
               ].map((l) => (

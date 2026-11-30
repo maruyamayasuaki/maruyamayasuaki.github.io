@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Yasuaki Maruyama | Portfolio",
-  description: "Material Informatics researcher & ML Engineer at Kyoto University / Athena Technologies.",
+  description: "Doctoral student at Kyoto University · Generative AI Engineer at Athena Technologies · JST BOOST Next-Generation AI Program · AI for Materials Science.",
 };
 
 export default function RootLayout({
