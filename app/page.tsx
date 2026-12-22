@@ -1,181 +1,133 @@
 "use client";
-import { useState } from "react";
-import { type Lang, translations } from "@/lib/i18n";
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Research from "@/components/Research";
-import Stack from "@/components/Stack";
-import AnimatedSection from "@/components/AnimatedSection";
+import { useEffect, useState, type ReactNode } from "react";
+import { type Lang, translations, researchData, stackData } from "@/lib/i18n";
+import MaterialsIllustration from "@/components/MaterialsIllustration";
 
-function SectionTitle({ title, sub }: { title: string; sub: string }) {
-  return (
-    <AnimatedSection>
-      <div className="text-center mb-14">
-        <h2 className="text-4xl font-bold text-white mb-3">{title}</h2>
-        <p className="text-slate-400">{sub}</p>
-      </div>
-    </AnimatedSection>
-  );
+function Section({ id, title, sub, children }: { id: string; title: string; sub: string; children: ReactNode }) {
+  return <section id={id} className="section-band" aria-labelledby={id+"-title"}>
+    <header className="section-heading"><h2 id={id+"-title"}>{title}</h2><p>{sub}</p></header>
+    <div className="section-content">{children}</div>
+  </section>;
 }
-
-function Tag({ label }: { label: string }) {
-  return (
-    <span className="text-[0.72rem] px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-400">
-      {label}
-    </span>
-  );
+function External({ href, children }: { href: string; children: ReactNode }) {
+  return <a className="text-link" href={href} target="_blank" rel="noreferrer">{children}</a>;
 }
+function Tags({ items }: { items: readonly string[] }) {
+  return <ul className="tags" aria-label="Technologies">{items.map(s=><li key={s}>{s}</li>)}</ul>;
+}
+function Rich({ html }: { html: string }) { return <span dangerouslySetInnerHTML={{ __html: html }} />; }
+function Entries({ children }: { children: ReactNode }) { return <div className="entries">{children}</div>; }
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("ja");
-  const t = translations[lang];
-
+  const t = translations[lang], en = lang === "en";
+  useEffect(()=>{document.documentElement.lang=lang},[lang]);
+  const links = [
+    ["#about", t.nav.about], ["#experience",t.nav.exp], ["#research",t.nav.research],
+    ["#projects",t.nav.projects], ["#beyond",t.nav.beyond], ["#contact",t.nav.contact]
+  ];
   return (
-    <>
-      <Nav lang={lang} onToggle={() => setLang((l) => (l === "ja" ? "en" : "ja"))} />
-      <Hero lang={lang} />
-
-      <section id="about" className="py-24 px-6">
-        <div className="max-w-4xl mx-auto">
-          <SectionTitle title={t.about.title} sub={t.about.sub} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {t.about.cards.map((c, i) => (
-              <AnimatedSection key={i} delay={i * 0.1}>
-                <div className="glass rounded-xl p-6 h-full hover:border-purple-500/40 transition-all duration-300">
-                  <h3 className="font-semibold text-white mb-2 text-sm">{c.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{c.body}</p>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-          <AnimatedSection>
-            <div className="mt-10 glass rounded-xl p-6">
-              <h3 className="font-semibold text-white mb-6">{t.education.title}</h3>
-              <ol className="space-y-6">
-                {t.education.items.map((item) => (
-                  <li key={item.period} className="grid gap-2 sm:grid-cols-[12rem_1fr]">
-                    <p className="text-sm text-cyan-400">{item.period}</p>
-                    <div>
-                      <p className="font-medium text-white">{item.title}</p>
-                      <p className="text-slate-400 mt-1">{item.detail}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+    <div className="portfolio" lang={lang}>
+      <a className="skip-link" href="#main">{en?"Skip to content":"本文へ移動"}</a>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <a className="wordmark" href="#main">Yasuaki Maruyama<span className="wordmark-period">.</span></a>
+          <nav aria-label={en?"Main navigation":"メインナビゲーション"}>
+            {links.map(([href,label])=><a key={href} href={href}>{label}</a>)}
+          </nav>
+          <button className="language-switch" type="button" aria-label={en?"日本語に切り替える":"Switch to English"} onClick={()=>setLang(en?"ja":"en")}>{en?"JA":"EN"}</button>
+        </div>
+      </header>
+      <main id="main" className="site-main">
+        <section className="intro" aria-label={en?"Profile":"プロフィール"}>
+          <div className="intro-grid">
+            <div>
+              <div className="identity-prefix"><span>KYOTO UNIVERSITY</span><span>GENERATIVE AI ENGINEER</span></div>
+              <h1 className={en?"name name-english":"name"}>{t.hero.name}</h1>
+              <p className="hero-kicker">{t.hero.kicker}</p>
             </div>
-          </AnimatedSection>
-        </div>
-      </section>
-
-      <section id="experience" className="py-24 px-6 bg-slate-950/30">
-        <div className="max-w-4xl mx-auto">
-          <SectionTitle title={t.exp.title} sub={t.exp.sub} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {t.exp.items.map((item, i) => (
-              <AnimatedSection key={i} delay={i * 0.1}>
-                <div className="glass rounded-xl p-6 flex flex-col gap-4 h-full hover:border-cyan-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10">
-                  <h3 className="font-semibold text-white text-sm">{item.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed flex-1">{item.body}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.tags.map((tag) => <Tag key={tag} label={tag} />)}
-                  </div>
-                  {item.links.length > 0 && (
-                    <div className="flex gap-3 flex-wrap">
-                      {item.links.map((l) => (
-                        <a key={l.url} href={l.url} target="_blank" rel="noreferrer"
-                          className="text-cyan-400 text-sm font-medium hover:text-cyan-300 transition-colors">
-                          {l.label}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Research lang={lang} />
-
-      <section id="projects" className="py-24 px-6 bg-slate-950/30">
-        <div className="max-w-4xl mx-auto">
-          <SectionTitle title={t.projects.title} sub={t.projects.sub} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {t.projects.items.map((item, i) => (
-              <AnimatedSection key={i} delay={i * 0.08}>
-                <div className="glass rounded-xl p-6 flex flex-col gap-4 h-full hover:border-purple-500/40 transition-all duration-300">
-                  <h3 className="font-semibold text-white">{item.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed flex-1">{item.body}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.tags.map((tag) => <Tag key={tag} label={tag} />)}
-                  </div>
-                  {item.link && (
-                    <a href={item.link.url} target="_blank" rel="noreferrer"
-                      className="text-cyan-400 text-sm font-medium hover:text-cyan-300 transition-colors">
-                      {item.link.label}
-                    </a>
-                  )}
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Stack lang={lang} />
-
-      <section id="beyond" className="py-24 px-6 bg-slate-950/30">
-        <div className="max-w-4xl mx-auto">
-          <SectionTitle title={t.beyond.title} sub={t.beyond.sub} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {t.beyond.items.map((item, i) => (
-              <AnimatedSection key={i} delay={i * 0.1}>
-                <div className="glass rounded-xl p-6 flex flex-col gap-3 h-full hover:border-cyan-500/30 transition-all duration-300">
-                  <div className="text-3xl">{item.icon}</div>
-                  <h3 className="font-semibold text-white">{item.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed flex-1">{item.body}</p>
-                  {item.link && (
-                    <a href={item.link.url} target="_blank" rel="noreferrer"
-                      className="text-cyan-400 text-sm font-medium hover:text-cyan-300 transition-colors">
-                      {item.link.label}
-                    </a>
-                  )}
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="py-24 px-6">
-        <div className="max-w-xl mx-auto text-center">
-          <AnimatedSection>
-            <h2 className="text-4xl font-bold text-white mb-3">{t.contact.title}</h2>
-            <p className="text-slate-400 mb-10">{t.contact.sub}</p>
-            <div className="flex gap-4 justify-center flex-wrap">
-              {[
-                { label: "GitHub", url: "https://github.com/maruyamayasuaki" },
-                { label: "LinkedIn", url: "https://www.linkedin.com/in/yasuaki-maruyama-b0659235b/" },
-                { label: "Wantedly", url: "https://www.wantedly.com/id/yasuaki_maruyama_d" },
-                { label: "Qiita", url: "https://qiita.com/yasu_qita" },
-                { label: "Email", url: "mailto:yasuuuuu0898@gmail.com" },
-              ].map((l) => (
-                <a key={l.label} href={l.url}
-                  target={l.url.startsWith("mailto") ? undefined : "_blank"}
-                  rel="noreferrer"
-                  className="px-6 py-3 rounded-full border border-slate-600 text-slate-300 hover:border-cyan-400 hover:text-cyan-400 transition-all duration-200 font-medium">
-                  {l.label}
-                </a>
-              ))}
+            <div className="intro-description">
+              <p>{t.hero.lead}</p>
+              <div className="hero-actions">
+                <a className="button-primary" href="#research">{t.hero.cta}</a>
+                <a className="button-secondary" href="#contact">{en?"Contact":"お問い合わせ"}</a>
+              </div>
             </div>
-          </AnimatedSection>
-        </div>
-      </section>
+          </div>
+          <MaterialsIllustration lang={lang} />
+        </section>
 
-      <footer className="text-center py-8 text-xs text-slate-600 border-t border-slate-800">
-        <div>© 2025 Yasuaki Maruyama · Built with Next.js + TypeScript</div>
-      </footer>
-    </>
+        <Section id="about" title={t.about.title} sub={t.about.sub}>
+          <Entries>{t.about.cards.map((c)=><article className="entry" key={c.title}><h3>{c.title}</h3><p>{c.body}</p></article>)}</Entries>
+          <h3 className="subheading">{t.education.title}</h3>
+          <ol className="timeline">{t.education.items.map(item=><li key={item.period}>
+            <span className="meta">{item.period}</span><div><h4>{item.title}</h4><p>{item.detail}</p></div>
+          </li>)}</ol>
+        </Section>
+
+        <Section id="experience" title={t.exp.title} sub={t.exp.sub}>
+          <Entries>{t.exp.items.map((item)=><article key={item.title} className="entry">
+            <h3>{item.title}</h3><p>{item.body}</p><Tags items={item.tags} />
+            {item.links.length>0&&<div className="link-row">{item.links.map(l=><External key={l.url} href={l.url}>{l.label}</External>)}</div>}
+          </article>)}</Entries>
+        </Section>
+
+        <Section id="research" title={t.research.title} sub={t.research.sub}>
+          <div className="research-group" id="publications"><h3 className="subheading">{t.research.publications}</h3>
+            <Entries>{researchData.papers.map(p=><article key={p.doi} className="entry">
+              <div className="entry-meta"><span>{p.year}</span><span>{en?"Journal Paper":"学術論文"}</span>{p.firstAuthor&&<span className="marker">{en?"First Author":"筆頭著者"}</span>}</div>
+              <h4><Rich html={(en?p.titleEn??p.title:p.titleJa??p.title)??""} /></h4>
+              <p className="authors"><Rich html={en?p.authorsEn??p.authors:p.authors}/></p>
+              <p className="meta">{en?p.journalEn??p.journal:p.journal}</p>
+              <External href={"https://doi.org/"+p.doi}>DOI: {p.doi}</External>
+            </article>)}</Entries>
+          </div>
+          <div className="research-group" id="awards"><h3 className="subheading">{t.research.awards}</h3>
+            <Entries>{researchData.awards.map(a=><article key={a.meta} className="entry">
+              <div className="entry-meta"><span className="marker">{a.type==="Scholarship"?(en?"Program Selection":"採択"):(en?"Award":"受賞")}</span></div>
+              <h4>{en?a.titleEn??a.title:a.titleJa??a.title}</h4><p className="meta">{a.meta}</p>
+              {a.url&&<External href={a.url}>{en?"Award announcement":"受賞レポート"}</External>}
+            </article>)}</Entries>
+          </div>
+          <div className="research-group" id="conferences"><h3 className="subheading">{t.research.conferences}</h3>
+            <Entries>{researchData.conferences.map((c,i)=><article key={i} className="entry">
+              <div className="entry-meta"><span>{c.type}</span><span>{c.date}</span>{c.award&&<span className="marker">Best Presentation</span>}</div>
+              <h4>{(en?c.titleEn??c.title:c.titleJa??c.title)??""}</h4>
+              <p className="authors"><Rich html={en?c.authorsEn??c.authors:c.authors}/></p>
+              <p className="meta">{en?c.venueEn??c.venue:c.venue}{c.session&&" · "+c.session}</p>
+              {c.url&&<External href={c.url}>{en?"Conference information":"大会情報"}</External>}
+            </article>)}</Entries>
+          </div>
+        </Section>
+
+        <Section id="projects" title={t.projects.title} sub={t.projects.sub}>
+          <div className="project-grid">{t.projects.items.map(item=><article className="entry" key={item.title}>
+            <h3>{item.title}</h3><p>{item.body}</p><Tags items={item.tags}/>
+            {item.link&&<External href={item.link.url}>{item.link.label}</External>}
+          </article>)}</div>
+        </Section>
+
+        <Section id="stack" title={t.stack.title} sub={t.stack.sub}>
+          <dl className="stack-list">{stackData.map(g=><div key={g.category}><dt>{g.category}</dt><dd>{g.items.join(" · ")}</dd></div>)}</dl>
+        </Section>
+
+        <Section id="beyond" title={t.beyond.title} sub={t.beyond.sub}>
+          <Entries>{t.beyond.items.map(item=><article className="entry" key={item.title}><h3>{item.title}</h3><p>{item.body}</p>
+            {item.link&&<External href={item.link.url}>{item.link.label}</External>}
+          </article>)}</Entries>
+        </Section>
+
+        <Section id="contact" title={t.contact.title} sub={t.contact.sub}>
+          <div className="contact-list">{[
+            {label:"GitHub",url:"https://github.com/maruyamayasuaki"},
+            {label:"LinkedIn",url:"https://www.linkedin.com/in/yasuaki-maruyama-b0659235b/"},
+            {label:"Wantedly",url:"https://www.wantedly.com/id/yasuaki_maruyama_d"},
+            {label:"Qiita",url:"https://qiita.com/yasu_qita"},
+            {label:"Email",url:"mailto:yasuuuuu0898@gmail.com"}
+          ].map(l=><a key={l.label} href={l.url} target={l.label==="Email"?undefined:"_blank"} rel="noreferrer">{l.label}<span aria-hidden="true">↗</span></a>)}</div>
+        </Section>
+      </main>
+      <footer className="site-footer"><div>© 2026 Yasuaki Maruyama</div><a href="#main">{en?"Back to top":"ページ上部へ"}</a></footer>
+    </div>
   );
 }
