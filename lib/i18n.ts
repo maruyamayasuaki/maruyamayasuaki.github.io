@@ -2,7 +2,7 @@ export type Lang = "ja" | "en";
 
 export const translations = {
   ja: {
-    nav: { about: "About", exp: "Industry AI", research: "研究業績", projects: "Projects", beyond: "Beyond", contact: "Contact" },
+    nav: { about: "About", exp: "AI Engineer", research: "研究業績", projects: "Projects", beyond: "Beyond", contact: "Contact" },
     hero: {
       kicker: "Materials Informatics × Generative AI Engineer",
       name: "丸山 泰明",
@@ -27,7 +27,7 @@ export const translations = {
       ],
     },
     exp: {
-      title: "Industry AI",
+      title: "AI Engineer",
       sub: "Athena Technologies にて Generative AI Engineer として産業 AI 開発に携わっています（2024年10月〜）。",
       items: [
         {
@@ -89,7 +89,7 @@ export const translations = {
     },
   },
   en: {
-    nav: { about: "About", exp: "Industry AI", research: "Research", projects: "Projects", beyond: "Beyond", contact: "Contact" },
+    nav: { about: "About", exp: "AI Engineer", research: "Research", projects: "Projects", beyond: "Beyond", contact: "Contact" },
     hero: {
       kicker: "Materials Informatics × Generative AI Engineer",
       name: "Yasuaki Maruyama",
@@ -114,7 +114,7 @@ export const translations = {
       ],
     },
     exp: {
-      title: "Industry AI",
+      title: "AI Engineer",
       sub: "Generative AI Engineer at Athena Technologies since October 2024, building industrial AI across diverse sectors.",
       items: [
         {

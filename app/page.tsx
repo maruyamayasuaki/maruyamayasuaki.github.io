@@ -18,6 +18,18 @@ function Tags({ items }: { items: readonly string[] }) {
 function Rich({ html }: { html: string }) { return <span dangerouslySetInnerHTML={{ __html: html }} />; }
 function Entries({ children }: { children: ReactNode }) { return <div className="entries">{children}</div>; }
 
+function ResearchGroup({ id, title, items, unit, en }: { id:string; title:string; items:ReactNode[]; unit:string; en:boolean }) {
+  const remaining = items.length - 1;
+  return <div className="research-group" id={id}>
+    <h3 className="subheading">{title} <span className="research-count">({items.length}{en?"":unit})</span></h3>
+    {items.length>0&&<Entries>{items[0]}</Entries>}
+    {remaining>0&&<details className="research-more">
+      <summary><span className="show-more">{en ? `Show ${remaining} more` : `残り${remaining}${unit}を表示`}</span><span className="show-less">{en ? "Show less" : "閉じる"}</span><span className="toggle-icon" aria-hidden="true"></span></summary>
+      <Entries>{items.slice(1)}</Entries>
+    </details>}
+  </div>;
+}
+
 export default function Home() {
   const [lang, setLang] = useState<Lang>("ja");
   const t = translations[lang], en = lang === "en";
@@ -73,31 +85,25 @@ export default function Home() {
         </Section>
 
         <Section id="research" title={t.research.title} sub={t.research.sub}>
-          <div className="research-group" id="publications"><h3 className="subheading">{t.research.publications}</h3>
-            <Entries>{researchData.papers.map(p=><article key={p.doi} className="entry">
+          <ResearchGroup id="publications" title={t.research.publications} unit="本" en={en} items={researchData.papers.map(p=><article key={p.doi} className="entry">
               <div className="entry-meta"><span>{p.year}</span><span>{en?"Journal Paper":"学術論文"}</span>{p.firstAuthor&&<span className="marker">{en?"First Author":"筆頭著者"}</span>}</div>
               <h4><Rich html={(en?p.titleEn??p.title:p.titleJa??p.title)??""} /></h4>
               <p className="authors"><Rich html={en?p.authorsEn??p.authors:p.authors}/></p>
               <p className="meta">{en?p.journalEn??p.journal:p.journal}</p>
               <External href={"https://doi.org/"+p.doi}>DOI: {p.doi}</External>
-            </article>)}</Entries>
-          </div>
-          <div className="research-group" id="awards"><h3 className="subheading">{t.research.awards}</h3>
-            <Entries>{researchData.awards.map(a=><article key={a.meta} className="entry">
+            </article>)} />
+          <ResearchGroup id="awards" title={t.research.awards} unit="件" en={en} items={researchData.awards.map(a=><article key={a.meta} className="entry">
               <div className="entry-meta"><span className="marker">{a.type==="Scholarship"?(en?"Program Selection":"採択"):(en?"Award":"受賞")}</span></div>
               <h4>{en?a.titleEn??a.title:a.titleJa??a.title}</h4><p className="meta">{a.meta}</p>
               {a.url&&<External href={a.url}>{en?"Award announcement":"受賞レポート"}</External>}
-            </article>)}</Entries>
-          </div>
-          <div className="research-group" id="conferences"><h3 className="subheading">{t.research.conferences}</h3>
-            <Entries>{researchData.conferences.map((c,i)=><article key={i} className="entry">
+            </article>)} />
+          <ResearchGroup id="conferences" title={t.research.conferences} unit="回" en={en} items={researchData.conferences.map((c,i)=><article key={i} className="entry">
               <div className="entry-meta"><span>{c.type}</span><span>{c.date}</span>{c.award&&<span className="marker">Best Presentation</span>}</div>
               <h4>{(en?c.titleEn??c.title:c.titleJa??c.title)??""}</h4>
               <p className="authors"><Rich html={en?c.authorsEn??c.authors:c.authors}/></p>
               <p className="meta">{en?c.venueEn??c.venue:c.venue}{c.session&&" · "+c.session}</p>
               {c.url&&<External href={c.url}>{en?"Conference information":"大会情報"}</External>}
-            </article>)}</Entries>
-          </div>
+            </article>)} />
         </Section>
 
         <Section id="projects" title={t.projects.title} sub={t.projects.sub}>
