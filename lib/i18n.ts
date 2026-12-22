@@ -2,7 +2,7 @@ export type Lang = "ja" | "en";
 
 export const translations = {
   ja: {
-    nav: { about: "About", exp: "Experience", research: "研究業績", projects: "Projects", beyond: "Beyond", contact: "Contact" },
+    nav: { about: "About", exp: "Industry AI", research: "研究業績", projects: "Projects", beyond: "Beyond", contact: "Contact" },
     hero: {
       kicker: "Materials Informatics × Generative AI Engineer",
       name: "丸山 泰明",
@@ -13,9 +13,9 @@ export const translations = {
       title: "About",
       sub: "研究と開発の両輪で価値を社会実装する。",
       cards: [
-        { title: "Research", body: "京都大学大学院工学研究科にて Material Informatics を研究。能動的機械学習を活用した新材料の設計と物性解明に取り組んでいます。" },
-        { title: "Generative AI Engineer @ Athena Technologies", body: "2024年10月より参画。金融・製造・医療業界向けに産業 AI ソリューションを開発しています。" },
-        { title: "JST BOOST 次世代AIプログラム", body: "2026年4月より採択。国家戦略分野の若手研究者及び博士後期課程学生の次世代AI人材育成プログラム。" },
+        { label: "研究", title: "Materials Informatics", body: "京都大学大学院工学研究科にて Materials Informatics を研究。能動的機械学習を活用した新材料の設計と物性解明に取り組んでいます。" },
+        { label: "AI開発", title: "Generative AI Engineer @ Athena Technologies", body: "2024年10月より参画。金融・製造・医療業界向けに産業 AI ソリューションを開発しています。" },
+        { label: "研究支援", title: "JST BOOST 次世代AIプログラム", body: "2026年4月より採択。国家戦略分野の若手研究者及び博士後期課程学生の次世代AI人材育成プログラム。" },
       ],
     },
     education: {
@@ -27,7 +27,7 @@ export const translations = {
       ],
     },
     exp: {
-      title: "Experience",
+      title: "Industry AI",
       sub: "Athena Technologies にて Generative AI Engineer として産業 AI 開発に携わっています（2024年10月〜）。",
       items: [
         {
@@ -89,7 +89,7 @@ export const translations = {
     },
   },
   en: {
-    nav: { about: "About", exp: "Experience", research: "Research", projects: "Projects", beyond: "Beyond", contact: "Contact" },
+    nav: { about: "About", exp: "Industry AI", research: "Research", projects: "Projects", beyond: "Beyond", contact: "Contact" },
     hero: {
       kicker: "Materials Informatics × Generative AI Engineer",
       name: "Yasuaki Maruyama",
@@ -100,9 +100,9 @@ export const translations = {
       title: "About",
       sub: "Driving value from both research and engineering.",
       cards: [
-        { title: "Research", body: "Doctoral student at Kyoto University Graduate School of Engineering, specializing in Materials Informatics and active ML-based materials design." },
-        { title: "Generative AI Engineer @ Athena Technologies", body: "Joined October 2024. Building industrial AI solutions for finance, manufacturing, and healthcare." },
-        { title: "JST BOOST Next-Generation AI Program", body: "Selected in April 2026 for JST's next-generation AI human resource development program for young researchers and doctoral students in national strategic fields." },
+        { label: "Research", title: "Materials Informatics", body: "Doctoral student at Kyoto University Graduate School of Engineering, specializing in Materials Informatics and active ML-based materials design." },
+        { label: "Engineering", title: "Generative AI Engineer @ Athena Technologies", body: "Joined October 2024. Building industrial AI solutions for finance, manufacturing, and healthcare." },
+        { label: "Funding", title: "JST BOOST Next-Generation AI Program", body: "Selected in April 2026 for JST's next-generation AI human resource development program for young researchers and doctoral students in national strategic fields." },
       ],
     },
     education: {
@@ -114,7 +114,7 @@ export const translations = {
       ],
     },
     exp: {
-      title: "Experience",
+      title: "Industry AI",
       sub: "Generative AI Engineer at Athena Technologies since October 2024, building industrial AI across diverse sectors.",
       items: [
         {

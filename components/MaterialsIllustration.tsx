@@ -119,8 +119,7 @@ export default function MaterialsIllustration({ lang }: { lang: Lang }) {
         </canvas>
       </div>
       <figcaption className="visual-caption">
-        <div><strong>AI × MATERIALS</strong><p>{en ? "From a vast space of materials and design conditions, predictive models guide the next calculation." : "膨大な材料・設計条件の候補から、AIで次に計算する候補を探す。"}</p>
-        <small>{en ? "Illustration only; not experimental or calculation data." : "概念図（実際の計算・予測データではありません）"}</small></div>
+        <div><strong>AI × MATERIALS</strong><p>{en ? "From a vast space of materials and design conditions, predictive models guide the next calculation." : "膨大な材料・設計条件の候補から、AIで次に計算する候補を探す。"}</p></div>
         <button type="button" onClick={() => toggleRef.current?.()} aria-pressed={!paused}>
           {paused ? (en ? "Play" : "再生") : (en ? "Pause" : "一時停止")}
         </button>

@@ -46,7 +46,6 @@ a:focus-visible,button:focus-visible { outline:2px solid #6c5300; outline-offset
 .visual-caption { color:var(--ink); background:var(--paper); padding:13px 18px; display:flex; align-items:center; justify-content:space-between; gap:14px; border-top:1px solid var(--ink); }
 .visual-caption strong { font:700 13px/1.35 var(--mono); letter-spacing:.08em; }
 .visual-caption p { display:inline; margin-left:20px; font-size:14px; }
-.visual-caption small { display:block; margin-top:2px; color:var(--muted); font-size:12px; }
 .visual-caption button { background:transparent; border:1px solid var(--ink); min-height:40px; min-width:70px; padding:7px 11px; white-space:nowrap; font-size:14px; }
 .visual-caption button:hover { background:var(--accent); }
 .section-band { display:grid; grid-template-columns:minmax(190px,1fr) minmax(0,2.15fr); gap:clamp(32px,6vw,96px); padding:clamp(32px,6vw,75px) 0; border-top:1.5px solid var(--ink); scroll-margin-top:0; }
@@ -60,6 +59,8 @@ a:focus-visible,button:focus-visible { outline:2px solid #6c5300; outline-offset
 .entry:last-child { padding-bottom:0; }
 .entry h3,.entry h4,.timeline h4 { font-size:clamp(17px,1.8vw,21px); line-height:1.5; font-weight:700; margin:0 0 6px; overflow-wrap:anywhere; letter-spacing:-.018em; }
 .entry p,.timeline p { font-size:15px; line-height:1.8; color:var(--muted); margin:3px 0 0; overflow-wrap:anywhere; }
+.about-entry { display:grid; grid-template-columns:112px minmax(0,1fr); gap:20px; align-items:start; }
+.about-label { display:flex; align-items:center; justify-content:center; min-height:32px; padding:4px 8px; margin-top:1px; color:var(--paper); background:var(--ink); border-left:4px solid var(--accent); font-size:12px; font-weight:700; letter-spacing:.065em; text-transform:uppercase; line-height:1.4; }
 .entry .authors { color:var(--ink); font-size:14px; }
 .meta,.entry-meta { color:var(--muted); font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
 .entry p.meta { font-size:13px; }
@@ -115,11 +116,12 @@ a:focus-visible,button:focus-visible { outline:2px solid #6c5300; outline-offset
   .visual-frame canvas { aspect-ratio:720/850; }
   .visual-caption { padding:10px; align-items:flex-start; }
   .visual-caption p { display:block; margin-left:0; font-size:13px; }
-  .visual-caption small { font-size:11px; }
   .section-band { grid-template-columns:1fr; gap:22px; padding:34px 0; }
   .section-heading h2 { margin-bottom:8px; font-size:37px; }
   .section-heading p { max-width:none; }
   .entry { padding:16px 0 20px; }
+  .about-entry { grid-template-columns:minmax(0,1fr); gap:9px; }
+  .about-label { justify-self:start; min-width:102px; }
   .project-grid { grid-template-columns:1fr; gap:0; }
   .project-grid .entry:nth-child(2) { padding-top:14px; border-top:1px solid var(--rule); }
   .timeline li { grid-template-columns:1fr; gap:3px; }

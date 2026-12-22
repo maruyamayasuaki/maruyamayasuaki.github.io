@@ -58,7 +58,7 @@ export default function Home() {
         </section>
 
         <Section id="about" title={t.about.title} sub={t.about.sub}>
-          <Entries>{t.about.cards.map((c)=><article className="entry" key={c.title}><h3>{c.title}</h3><p>{c.body}</p></article>)}</Entries>
+          <div className="entries about-entries">{t.about.cards.map((c)=><article className="entry about-entry" key={c.title}><div className="about-label">{c.label}</div><div><h3>{c.title}</h3><p>{c.body}</p></div></article>)}</div>
           <h3 className="subheading">{t.education.title}</h3>
           <ol className="timeline">{t.education.items.map(item=><li key={item.period}>
             <span className="meta">{item.period}</span><div><h4>{item.title}</h4><p>{item.detail}</p></div>
