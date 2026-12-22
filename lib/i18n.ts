@@ -65,7 +65,7 @@ export const translations = {
       sub: "開発の幅広さと実装力を示すプロジェクト群。",
       items: [
         { title: "Local Discovery", body: "日本中の旅行先の飲食店を共有し合う Web アプリ。投稿・発見・共有の体験をシンプルに設計。", tags: ["Ruby", "JavaScript", "Rails"], link: { label: "GitHub →", url: "https://github.com/maruyamayasuaki/Local_Food_Discovery" } },
-        { title: "Manimtube", body: "コンピューターサイエンス解説動画を集約する学習プラットフォーム。視聴導線と検索性を改善。", tags: ["Python", "Next.js", "PostgreSQL"], link: { label: "詳細を見る →", url: "https://topaz.dev/projects/b42a5a164623f875a260" } },
+        { title: "ManimTube", body: "コンピューターサイエンス解説動画を集約する学習プラットフォーム。視聴導線と検索性を改善。", tags: ["Python", "Next.js", "PostgreSQL"], link: { label: "詳細を見る →", url: "https://topaz.dev/projects/b42a5a164623f875a260" } },
         { title: "Starbucks Map App", body: "スターバックス店舗を地図上で探索し、訪問スタンプを収集する Android アプリ。", tags: ["Kotlin", "Android", "Maps API"], link: null },
         { title: "Pomodoro Blocker", body: "ポモドーロ + サイトブロックを融合した Chrome 拡張。集中時間を最大化するツール。", tags: ["JavaScript", "Chrome Extension"], link: { label: "Qiita →", url: "https://qiita.com/yasu_qita/items/1a26adb8dff47c402d8e" } },
       ],
@@ -152,7 +152,7 @@ export const translations = {
       sub: "A showcase of engineering breadth and implementation depth.",
       items: [
         { title: "Local Discovery", body: "A web app for sharing local restaurant discoveries across Japan.", tags: ["Ruby", "JavaScript", "Rails"], link: { label: "GitHub →", url: "https://github.com/maruyamayasuaki/Local_Food_Discovery" } },
-        { title: "Manimtube", body: "A learning platform aggregating CS explainer videos. Improved discovery and navigation UX.", tags: ["Python", "Next.js", "PostgreSQL"], link: { label: "View details →", url: "https://topaz.dev/projects/b42a5a164623f875a260" } },
+        { title: "ManimTube", body: "A learning platform aggregating CS explainer videos. Improved discovery and navigation UX.", tags: ["Python", "Next.js", "PostgreSQL"], link: { label: "View details →", url: "https://topaz.dev/projects/b42a5a164623f875a260" } },
         { title: "Starbucks Map App", body: "An Android app to explore Starbucks locations on a map and collect visit stamps.", tags: ["Kotlin", "Android", "Maps API"], link: null },
         { title: "Pomodoro Blocker", body: "A Chrome extension combining Pomodoro timers and site blocking to maximize focus.", tags: ["JavaScript", "Chrome Extension"], link: { label: "Qiita →", url: "https://qiita.com/yasu_qita/items/1a26adb8dff47c402d8e" } },
       ],
@@ -191,6 +191,13 @@ export const researchData = {
       meta: "Kyoto University Joint-Symposium on Mechanics of Advanced Materials & Structures 2025 · Nov 2025",
     },
     {
+      type: "Award",
+      titleJa: "TwoGate賞（チーム受賞）",
+      titleEn: "TwoGate Award (Team Award)",
+      meta: "Progate Hackathon powered by AWS & Supabase · ManimTube · Sep 2024",
+      url: "https://note.com/progate/n/ncccf5f861133",
+    },
+    {
       type: "Scholarship",
       titleJa: "JST BOOST 次世代AI人材育成プログラム 採択",
       titleEn: "Selected for JST BOOST Next-Generation AI Human Resource Development Program",
@@ -227,6 +234,29 @@ export const researchData = {
     },
   ],
   conferences: [
+    {
+      type: "International · Poster",
+      title: "Active Learning with Physics-Informed CNNs for Topological Band Design: Full Strain Mapping in 2D Materials from First Principles",
+      authors: "Yasuaki Maruyama, Susumu Minami, Takahiro Shimada",
+      venue: "2026 MRS Fall Meeting & Exhibit · Boston, MA, USA",
+      date: "Dec 2, 2026",
+      session: "MT01.08.10",
+      url: "https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/2026-mrs-fall-meeting-exhibit",
+      award: false,
+    },
+    {
+      type: "Domestic · Poster",
+      titleJa: "原子軌道分解法による2原子分子の結合エネルギーハイスループット第一原理解析",
+      titleEn: "High-throughput first-principles analysis of diatomic molecular binding energies using atomic orbital decomposition",
+      authors: "丸山泰明, 阿部能将, 見波将, 嶋田隆広",
+      authorsEn: "Yasuaki Maruyama, Yoshimasa Abe, Susumu Minami, Takahiro Shimada",
+      venue: "日本物理学会 第81回年次大会 · 東京大学（駒場キャンパス）",
+      venueEn: "81st Annual Meeting of the Physical Society of Japan · University of Tokyo, Komaba",
+      date: "Sep 16, 2026",
+      session: "16aPS-72",
+      url: "https://onsite.gakkai-web.net/jps/jps_search/2026au/program/date/programps11.html",
+      award: false,
+    },
     {
       type: "International · Poster",
       title: "First-principles based six-dimensional strain engineering via active machine learning for ferroelectric PbTiO₃",

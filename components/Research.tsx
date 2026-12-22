@@ -87,6 +87,12 @@ export default function Research({ lang }: { lang: Lang }) {
                     {isEn ? (award.titleEn ?? award.title) : (award.titleJa ?? award.title)}
                   </p>
                   <p className="text-sm text-slate-400 mt-1">{award.meta}</p>
+                  {award.url && (
+                    <a href={award.url} target="_blank" rel="noreferrer"
+                      className="inline-block mt-2 text-sm text-cyan-400 hover:text-cyan-300">
+                      {isEn ? "Award announcement" : "受賞レポート"}
+                    </a>
+                  )}
                 </ResearchCard>
               ))}
             </div>
@@ -109,9 +115,17 @@ export default function Research({ lang }: { lang: Lang }) {
                   </p>
                   <p
                     className="text-sm text-slate-400 mt-1"
-                    dangerouslySetInnerHTML={{ __html: c.authors }}
+                    dangerouslySetInnerHTML={{ __html: isEn ? (c.authorsEn ?? c.authors) : c.authors }}
                   />
-                  <p className="text-sm text-slate-500 mt-0.5">{c.venue} · {c.date}</p>
+                  <p className="text-sm text-slate-500 mt-0.5">
+                    {isEn ? (c.venueEn ?? c.venue) : c.venue} · {c.date}{c.session && ` · ${c.session}`}
+                  </p>
+                  {c.url && (
+                    <a href={c.url} target="_blank" rel="noreferrer"
+                      className="inline-block mt-2 text-sm text-cyan-400 hover:text-cyan-300">
+                      {isEn ? "Conference information" : "大会情報"}
+                    </a>
+                  )}
                 </ResearchCard>
               ))}
             </div>
